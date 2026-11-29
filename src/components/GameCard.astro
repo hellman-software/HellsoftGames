@@ -4,6 +4,7 @@ import type { Game } from '../lib/games';
 import StatusBadge from './StatusBadge.astro';
 import SupportBadges from './SupportBadges.astro';
 import SourceBadge from './SourceBadge.astro';
+import StoreButtons from './StoreButtons.astro';
 import { withBase } from '../lib/url';
 
 interface Props {
@@ -12,7 +13,7 @@ interface Props {
   featured?: boolean;
 }
 const { game, featured = false } = Astro.props;
-const { title, genre, blurb, status, playUrl, cover, logo, pixelArt, tech } = game.data;
+const { title, genre, blurb, status, playUrl, stores, cover, logo, pixelArt, tech } = game.data;
 const PlayAction = status === 'paused' ? 'button' : 'a';
 const playAttributes = status === 'paused'
   ? { type: 'button' as const, disabled: true, title: 'This game is paused' }
@@ -66,10 +67,18 @@ const imgH = featured ? 720 : 405;
       )
     }
     <div class="card__actions">
-      <PlayAction class="btn card__play" {...playAttributes}>
-        <svg class="btn__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
-        {game.data.browserPlayable ? 'Play' : 'Get game'}
-      </PlayAction>
+      {
+        stores ? (
+          <div class="card__stores">
+            <StoreButtons stores={stores} class="card__play" />
+          </div>
+        ) : (
+          <PlayAction class="btn card__play" {...playAttributes}>
+            <svg class="btn__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+            {game.data.browserPlayable ? 'Play' : 'Get game'}
+          </PlayAction>
+        )
+      }
       <span class="card__more" aria-hidden="true">Details <span class="card__arrow">→</span></span>
     </div>
   </div>
@@ -224,6 +233,15 @@ const imgH = featured ? 720 : 405;
     margin-top: var(--space-3);
   }
   .card__play {
+    position: relative;
+    z-index: 2;
+  }
+  .card__stores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .card__stores :global(.card__play) {
     position: relative;
     z-index: 2;
   }

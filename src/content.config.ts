@@ -22,6 +22,8 @@ const games = defineCollection({
       description: z.string(),
       playUrl: z.string().url(),
       browserPlayable: z.boolean(),
+      // Store pages for mobile releases; when set they replace the "Get game" button.
+      stores: z.object({ appStore: z.string().url().optional(), googlePlay: z.string().url().optional() }).optional(),
       repo: z.object({ owner: z.string(), name: z.string() }),
       tech: z.array(z.string()),
       tags: z.array(z.string()).default([]),
