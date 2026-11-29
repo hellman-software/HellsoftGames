@@ -428,9 +428,9 @@
 
 - id: malmheim
   title: Malmheim
-  order: 60
+  order: 5
   listed: true
-  status: playable
+  status: released
   genre: 3D space real-time strategy
   blurb: Mine ore and crystal, build a fleet and fight space pirates in full 3D. A touch-first space RTS for iOS, Android and desktop.
   description: |
@@ -445,9 +445,12 @@
 
     Built with Rust and Bevy for iOS, Android and desktop, Malmheim supports
     touch, keyboard and mouse, and game controllers. Adaptive synthesised
-    music follows exploration and combat. The game is playable, with testing
-    on real phones still pending.
+    music follows exploration and combat. Get it on the App Store and Google
+    Play.
   playUrl: https://github.com/ErikHellman/Malmheim/releases
+  stores:
+    appStore: https://apps.apple.com/se/app/malmheim/id6838353083?l=en-GB
+    googlePlay: https://play.google.com/store/apps/details?id=se.hellsoft.malmheim
   browserPlayable: false
   repo: {owner: ErikHellman, name: Malmheim}
   tech: [Rust, Bevy]
@@ -464,6 +467,6 @@
     - {type: keyboard-mouse, note: "Desktop camera and fleet controls."}
     - {type: gamepad, note: "Xbox, PlayStation, Nintendo Switch Pro and standard controllers, including menus."}
   devices:
-    - {type: phone, note: "Built for iOS and Android; real-device testing is pending."}
+    - {type: phone, note: "Available on the App Store and Google Play."}
     - {type: tablet, note: "Touch controls and a HUD that scales to the screen."}
     - {type: desktop, note: "Native desktop build."}

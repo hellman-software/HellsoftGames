@@ -5,6 +5,7 @@ import StatusBadge from '../../components/StatusBadge.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import SupportIcon from '../../components/SupportIcon.astro';
 import BrowserBadge from '../../components/BrowserBadge.astro';
+import StoreButtons from '../../components/StoreButtons.astro';
 import { getListedGames, formatDate, paragraphs, repoUrl } from '../../lib/games';
 import { controlsOf, devicesOf } from '../../lib/support';
 import { withBase } from '../../lib/url';
@@ -16,7 +17,7 @@ export async function getStaticPaths() {
 }
 
 const { game } = Astro.props;
-const { title, genre, blurb, description, status, playUrl, browserPlayable, tech, tags, cover, logo, video, screenshots, pixelArt, sync } =
+const { title, genre, blurb, description, status, playUrl, stores, browserPlayable, tech, tags, cover, logo, video, screenshots, pixelArt, sync } =
   game.data;
 const PlayAction = status === 'paused' ? 'button' : 'a';
 const playAttributes = status === 'paused'
@@ -99,10 +100,16 @@ const support = [
         <h1 class="game__title">{title}</h1>
         <p class="game__blurb">{blurb}</p>
         <div class="game__actions">
-          <PlayAction class="btn" {...playAttributes}>
-            <svg class="btn__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
-            {browserPlayable ? 'Play now' : 'Get game'}
-          </PlayAction>
+          {
+            stores ? (
+              <StoreButtons stores={stores} />
+            ) : (
+              <PlayAction class="btn" {...playAttributes}>
+                <svg class="btn__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+                {browserPlayable ? 'Play now' : 'Get game'}
+              </PlayAction>
+            )
+          }
           {
             repo && (
               <a class="btn btn--ghost" href={repo} target="_blank" rel="noopener">
@@ -238,10 +245,18 @@ const support = [
             )
           }
         </dl>
-        <PlayAction class="btn facts__play" {...playAttributes}>
-          <svg class="btn__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
-          {browserPlayable ? 'Play now' : 'Get game'}
-        </PlayAction>
+        {
+          stores ? (
+            <div class="facts__stores">
+              <StoreButtons stores={stores} class="facts__store" />
+            </div>
+          ) : (
+            <PlayAction class="btn facts__play" {...playAttributes}>
+              <svg class="btn__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+              {browserPlayable ? 'Play now' : 'Get game'}
+            </PlayAction>
+          )
+        }
       </aside>
     </div>
 
@@ -472,6 +487,15 @@ const support = [
   .facts__play {
     width: 100%;
     margin-top: var(--space-4);
+  }
+  .facts__stores {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+  }
+  .facts__stores :global(.facts__store) {
+    width: 100%;
   }
   .game__ad {
     margin-top: var(--space-6);
